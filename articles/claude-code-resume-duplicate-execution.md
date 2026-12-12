@@ -21,3 +21,9 @@ published: false
   - 重複コミット・重複のファイル生成が起きて、Claude Codeがまずいと思って作業を止めた
   - でもgoalが満たされてないので、止まったまま「◯ Goal not yet met… continuing」を繰り返した
   - 「PID 17304 のセッションはまだ動いています。このセッション (PID 100528) では作業しないので、この画面で /exit を打つか、kill 17304 を実行してからこちらに『続けて』と送ってください。」が何度も出た
+- Windowsアップデートでセッションが切れたこともあった
+- スリープ無効化設定も書いておく
+  - 以下で実施
+    - `powercfg /requestsoverride process Claude.exe execution`
+  - 以下で確認
+    - `powercfg /requests`
