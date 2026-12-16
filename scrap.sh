@@ -12,7 +12,7 @@
 #   scraps/<name>/001.md       初回コメント（create 時の本文）
 #   scraps/<name>/002.md ...   追記コメント
 #
-# 環境変数 ZENN_API_KEY が必要（direnv で .env から読み込む）
+# 環境変数 ZENN_API_KEY が必要（direnv で .envrc から読み込む）
 set -euo pipefail
 
 cd "$(dirname "$0")"
@@ -171,7 +171,7 @@ cmd_status() {
 cmd_push() {
   local name="${1:-}" yes="${2:-}"
   require_scrap "$name"
-  [ -n "${ZENN_API_KEY:-}" ] || die "ZENN_API_KEY が設定されていません（.env を確認し、direnv allow を実行してください）"
+  [ -n "${ZENN_API_KEY:-}" ] || die "ZENN_API_KEY が設定されていません（.envrc を確認し、direnv allow を実行してください）"
 
   local meta dir
   meta="$(meta_path "$name")"
